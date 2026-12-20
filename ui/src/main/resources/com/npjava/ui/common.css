@@ -1,0 +1,200 @@
+/* Modern rounded look. All colors come from the -npj-* tokens defined in dark.css / light.css. */
+.root { -fx-font-family: "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif; -fx-font-size: 13px; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; }
+.label { -fx-text-fill: -npj-ui-fg; }
+
+/* ---- menu bar ---- */
+.menu-bar { -fx-background-color: -npj-titlebar; -fx-padding: 0; }
+.menu-bar .menu { -fx-padding: 5 10 5 10; -fx-background-radius: 6; -fx-background-insets: 3 1 3 1; }
+.menu-bar .menu .label { -fx-text-fill: -npj-ui-fg; }
+.menu-bar .menu:hover, .menu-bar .menu:showing { -fx-background-color: -npj-hover; }
+.context-menu { -fx-background-color: -npj-menu-bg; -fx-background-insets: 0; -fx-background-radius: 10; -fx-padding: 6 6 6 6; -fx-border-color: -npj-border; -fx-border-radius: 10; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 18, 0, 0, 4); }
+.menu-item { -fx-padding: 6 14 6 14; -fx-background-radius: 6; }
+.menu-item .label { -fx-text-fill: -npj-ui-fg; }
+.menu-item:focused { -fx-background-color: -npj-accent; }
+.menu-item:focused .label { -fx-text-fill: white; }
+.menu-item .accelerator-text { -fx-text-fill: -npj-ui-fg-dim; }
+.menu-item:focused .accelerator-text { -fx-text-fill: rgba(255,255,255,0.85); }
+.menu-item:disabled .label { -fx-opacity: 0.45; }
+/* a sub-menu entry inside a drop-down (View > Code Font) must look like the other entries, not like a menu-bar title */
+.menu-bar .context-menu .menu { -fx-padding: 6 14 6 14; -fx-background-insets: 0; -fx-background-radius: 6; -fx-background-color: transparent; }
+.menu-bar .context-menu .menu:hover, .menu-bar .context-menu .menu:showing { -fx-background-color: -npj-hover; }
+.menu-bar .context-menu .menu:focused { -fx-background-color: -npj-accent; }
+.menu-bar .context-menu .menu:focused .label { -fx-text-fill: white; }
+.separator:horizontal .line { -fx-border-color: -npj-border; -fx-border-width: 1 0 0 0; }
+
+
+/* ---- toolbar ---- */
+.tool-bar { -fx-background-color: -npj-toolbar; -fx-padding: 6 10 6 10; -fx-spacing: 8; -fx-border-color: transparent transparent -npj-border transparent; }
+.tool-bar .button { -fx-background-color: -npj-hover; -fx-background-radius: 8; -fx-text-fill: -npj-ui-fg; -fx-padding: 6 14 6 14; -fx-cursor: hand; }
+.tool-bar .button:hover { -fx-background-color: -npj-selection; -fx-text-fill: -npj-ui-fg-strong; }
+.tool-bar .run-button { -fx-background-color: -npj-accent; -fx-text-fill: white; -fx-font-weight: bold; }
+.tool-bar .run-button:hover { -fx-background-color: derive(-npj-accent, 18%); -fx-text-fill: white; }
+.tool-bar .button:disabled { -fx-opacity: 0.4; }
+.tool-bar .label { -fx-text-fill: -npj-ui-fg-dim; }
+.tool-bar .separator .line { -fx-border-color: -npj-border; }
+
+/* ---- inputs ---- */
+.text-field, .combo-box-base, .combo-box { -fx-background-color: -npj-input-bg; -fx-background-radius: 8; -fx-border-color: -npj-border; -fx-border-radius: 8; -fx-padding: 4 8 4 8; -fx-text-fill: -npj-ui-fg-strong; -fx-prompt-text-fill: -npj-ui-fg-dim; }
+.text-field:focused, .combo-box-base:focused { -fx-border-color: -npj-accent; }
+.combo-box .list-cell { -fx-text-fill: -npj-ui-fg-strong; -fx-background-color: transparent; }
+.combo-box .arrow { -fx-background-color: -npj-ui-fg-dim; }
+.combo-box-popup .list-view { -fx-background-color: -npj-menu-bg; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: -npj-border; -fx-padding: 4; }
+.combo-box-popup .list-cell { -fx-background-color: -npj-menu-bg; -fx-text-fill: -npj-ui-fg; }
+.combo-box-popup .list-cell:hover, .combo-box-popup .list-cell:selected { -fx-background-color: -npj-accent; -fx-text-fill: white; }
+.button { -fx-background-color: -npj-hover; -fx-text-fill: -npj-ui-fg; -fx-background-radius: 8; -fx-padding: 6 16 6 16; }
+.button:hover { -fx-background-color: -npj-selection; -fx-text-fill: -npj-ui-fg-strong; }
+.button:default { -fx-background-color: -npj-accent; -fx-text-fill: white; -fx-font-weight: bold; }
+.button:default:hover { -fx-background-color: derive(-npj-accent, 18%); -fx-text-fill: white; }
+.button:disabled { -fx-opacity: 0.5; }
+.button:default:disabled { -fx-background-color: -npj-accent; -fx-text-fill: white; -fx-opacity: 0.45; }
+.dialog-pane { -fx-background-color: -npj-bg; }
+.dialog-pane .header-panel { -fx-background-color: -npj-sidebar; }
+.dialog-pane .header-panel .label { -fx-text-fill: -npj-ui-fg-strong; }
+.dialog-pane > .button-bar > .container { -fx-background-color: -npj-bg; }
+.terminal-controls .button, .find-bar .button { -fx-background-color: -npj-hover; -fx-text-fill: -npj-ui-fg; -fx-background-radius: 8; -fx-padding: 5 14 5 14; -fx-cursor: hand; }
+.terminal-controls .button:hover, .find-bar .button:hover { -fx-background-color: -npj-accent; -fx-text-fill: white; }
+.check-box .label { -fx-text-fill: -npj-ui-fg; }
+
+/* ---- splitters and scroll bars ---- */
+.split-pane { -fx-background-color: -npj-border; -fx-padding: 0; }
+.split-pane > .split-pane-divider { -fx-background-color: -npj-border; -fx-padding: 0 0.5 0 0.5; }
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .track, .scroll-bar .track-background { -fx-background-color: transparent; -fx-border-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: -npj-scroll; -fx-background-radius: 8; -fx-background-insets: 2 3 2 3; }
+.scroll-bar .thumb:hover { -fx-background-color: -npj-scroll-hover; }
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button { -fx-padding: 0; -fx-pref-width: 0; -fx-pref-height: 0; -fx-background-color: transparent; }
+.scroll-bar > .increment-button > .increment-arrow, .scroll-bar > .decrement-button > .decrement-arrow { -fx-padding: 0; -fx-shape: ""; }
+.scroll-bar:vertical { -fx-pref-width: 12; }
+.scroll-bar:horizontal { -fx-pref-height: 12; }
+.corner { -fx-background-color: transparent; }
+.scroll-pane { -fx-background-color: transparent; }
+
+/* ---- tabs (editor, bottom panel, terminal sessions) ---- */
+.tab-pane { -fx-tab-min-height: 38; -fx-tab-max-height: 38; }
+.tab-pane > .tab-header-area { -fx-padding: 0 6 0 6; -fx-background-color: -npj-tab-strip; }
+.tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: -npj-tab-strip; }
+.tab-pane > .tab-header-area > .headers-region > .tab { -fx-background-color: transparent; -fx-background-radius: 8 8 0 0; -fx-background-insets: 6 2 0 2; -fx-border-color: transparent; -fx-border-width: 0; -fx-padding: 0 4 0 10; -fx-cursor: hand; }
+.tab-pane > .tab-header-area > .headers-region > .tab:hover { -fx-background-color: -npj-hover; }
+.tab-pane > .tab-header-area > .headers-region > .tab:selected { -fx-background-color: -npj-bg; -fx-border-color: transparent transparent -npj-accent transparent; -fx-border-width: 0 0 2 0; -fx-border-insets: 6 2 0 2; }
+.tab .tab-label { -fx-text-fill: -npj-ui-fg-dim; }
+/* only the editor tabs draw their own header (icon, name, close button); the bottom panel and the terminal tabs show their text */
+.editor-pane .tab .tab-label { -fx-content-display: graphic-only; }
+.tab:selected .tab-label { -fx-text-fill: -npj-ui-fg-strong; }
+.tab > .tab-container > .tab-close-button { -fx-background-color: -npj-ui-fg-dim; }
+.tab > .tab-container > .tab-close-button:hover { -fx-background-color: -npj-ui-fg-strong; }
+.tab-pane > .tab-content-area { -fx-background-color: -npj-bg; }
+.tab-pane > .tab-header-area > .controls-buttons-pane .container { -fx-background-color: -npj-tab-strip; }
+.tab-pane > .tab-header-area > .controls-buttons-pane .container > .tab-down-button > .arrow { -fx-background-color: -npj-ui-fg-dim; }
+
+/* ---- explorer ---- */
+.panel-header { -fx-padding: 12 12 8 14; -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: -npj-ui-fg-dim; -fx-background-color: -npj-sidebar; -fx-max-width: infinity; }
+.tree-view { -fx-background-color: -npj-sidebar; -fx-padding: 0; }
+.tree-view { -fx-padding: 0 0 0 4; }
+.tree-view .tree-cell { -fx-background-color: transparent; -fx-background-insets: 1 6 1 2; -fx-background-radius: 6; -fx-text-fill: -npj-ui-fg; -fx-padding: 4 4 4 4; }
+.tree-view .tree-cell:hover { -fx-background-color: -npj-hover; }
+.tree-view .tree-cell:selected { -fx-background-color: -npj-selection; -fx-text-fill: -npj-ui-fg-strong; }
+.tree-view .tree-disclosure-node .arrow { -fx-background-color: -npj-ui-fg-dim; }
+.folder-icon { -fx-fill: -npj-folder; }
+
+/* ---- problems table ---- */
+.table-view { -fx-background-color: -npj-bg; -fx-padding: 0; }
+.table-view .column-header-background { -fx-background-color: -npj-sidebar; }
+.table-view .column-header, .table-view .filler { -fx-background-color: -npj-sidebar; -fx-border-color: -npj-border; -fx-border-width: 0 1 1 0; }
+.table-view .column-header .label { -fx-text-fill: -npj-ui-fg-dim; -fx-font-weight: normal; }
+.table-row-cell { -fx-background-color: -npj-bg; -fx-table-cell-border-color: transparent; }
+.table-row-cell:hover { -fx-background-color: -npj-hover; }
+.table-row-cell:selected { -fx-background-color: -npj-selection; }
+.table-row-cell { -fx-background-insets: 1 6 1 6; -fx-background-radius: 6; }
+.table-cell { -fx-text-fill: -npj-ui-fg; }
+.table-view .placeholder .label { -fx-text-fill: -npj-ui-fg-dim; }
+
+/* ---- editor: Consolas 14, VS Code token colors ---- */
+.code-area { -fx-background-color: -npj-bg; -fx-font-family: "Consolas", "Cascadia Mono", "Menlo", "DejaVu Sans Mono", monospace; }
+.code-area .text { -fx-fill: -npj-fg; }
+.code-area .caret { -fx-stroke: -npj-caret; }
+.code-area .lineno { -fx-background-color: -npj-bg; -fx-text-fill: -npj-gutter-fg; -fx-padding: 0 4 0 18; -fx-font-style: italic; }
+/* fold arrows in the gutter (the 10px arrow slot + 4px padding take the place of the old 14px right padding) */
+.fold-arrow { -fx-fill: transparent; -fx-stroke: -npj-gutter-fg; -fx-stroke-width: 1.5; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+.fold-slot:hover .fold-arrow { -fx-stroke: -npj-ui-fg; }
+.fold-chip { -fx-background-color: -npj-hover; -fx-text-fill: -npj-ui-fg-dim; -fx-background-radius: 3; -fx-padding: 0 5 0 5; -fx-cursor: hand; }
+.fold-chip:hover { -fx-background-color: -npj-selection; -fx-text-fill: -npj-ui-fg; }
+.code-area .keyword    { -fx-fill: -npj-kw; }
+.code-area .control    { -fx-fill: -npj-control; }
+.code-area .string     { -fx-fill: -npj-str; }
+.code-area .textblock  { -fx-fill: -npj-str; }
+.code-area .char       { -fx-fill: -npj-str; }
+.code-area .comment    { -fx-fill: -npj-com; }
+.code-area .number     { -fx-fill: -npj-num; }
+.code-area .annotation { -fx-fill: -npj-ann; }
+.code-area .type       { -fx-fill: -npj-type; }
+.code-area .constant   { -fx-fill: -npj-constant; }
+.code-area .method     { -fx-fill: -npj-method; }
+.code-area .variable   { -fx-fill: -npj-variable; }
+
+/* selection stays readable (editor and console) */
+.styled-text-area .selection { -fx-fill: -npj-selection; }
+
+/* ---- console / terminal text ---- */
+.console { -fx-background-color: -npj-bg; -fx-font-family: "Consolas", "Cascadia Mono", "Menlo", "DejaVu Sans Mono", monospace; }
+.console .text { -fx-fill: -npj-fg; }
+.console .stdout { -fx-fill: -npj-fg; }
+.console .stderr { -fx-fill: -npj-err; }
+.console .info   { -fx-fill: -npj-info; }
+.console .warn   { -fx-fill: -npj-warn; }
+.console .stdin  { -fx-fill: -npj-in; }
+.console .caret  { -fx-stroke: -npj-caret; }
+
+/* ---- find bar, status bar ---- */
+.find-bar { -fx-background-color: -npj-sidebar; -fx-border-color: -npj-border transparent transparent transparent; }
+.status-bar { -fx-padding: 5 14 5 14; -fx-background-color: -npj-status-bg; -fx-border-color: -npj-border transparent transparent transparent; }
+.status-bar .label, .status-item { -fx-text-fill: -npj-status-fg; -fx-font-size: 12px; }
+.problem-error   { -fx-text-fill: -npj-err; }
+.problem-warning { -fx-text-fill: -npj-warn; }
+
+.explorer-header { -fx-background-color: -npj-sidebar; -fx-padding: 0 6 0 0; }
+.explorer-arrow { -fx-background-color: transparent; -fx-background-radius: 6; -fx-padding: 2 6 2 6; -fx-font-size: 10px; -fx-text-fill: -npj-ui-fg-dim; -fx-cursor: hand; }
+.explorer-arrow:hover { -fx-text-fill: -npj-ui-fg-strong; -fx-background-color: rgba(128,128,128,0.25); }
+
+/* ---- breadcrumb under the editor tabs ---- */
+.breadcrumb { -fx-background-color: -npj-bg; -fx-padding: 7 16 7 16; -fx-border-color: transparent transparent -npj-border transparent; }
+.breadcrumb .crumb { -fx-text-fill: -npj-ui-fg-dim; -fx-font-size: 12px; }
+.breadcrumb .crumb-sep { -fx-text-fill: -npj-ui-fg-dim; -fx-font-size: 12px; }
+.breadcrumb .crumb-last { -fx-text-fill: -npj-ui-fg-strong; -fx-font-size: 12px; }
+
+/* ---- round close button on editor tabs ---- */
+.npj-close { -fx-background-color: -npj-close-bg; -fx-background-radius: 50em; -fx-cursor: hand; }
+.npj-close-x { -fx-fill: transparent; -fx-stroke: -npj-ui-fg-dim; -fx-stroke-width: 1.5; -fx-stroke-line-cap: round; }
+.npj-close:hover { -fx-background-color: -npj-selection; }
+.npj-close:hover .npj-close-x { -fx-stroke: -npj-ui-fg-strong; }
+.tab:selected .npj-close { -fx-background-color: -npj-selection; }
+.tab:selected .npj-close-x { -fx-stroke: -npj-ui-fg-strong; }
+
+/* ---- dialogs: keep the content away from the border ---- */
+.dialog-pane > .content { -fx-padding: 14 22 8 22; }
+
+/* ---- split editor ---- */
+.tab-pane.inactive-pane > .tab-header-area > .headers-region > .tab:selected { -fx-border-color: transparent transparent -npj-ui-fg-dim transparent; }
+.tab-pane.inactive-pane > .tab-header-area > .headers-region > .tab:selected .tab-label { -fx-text-fill: -npj-ui-fg; }
+.editor-split > .split-pane-divider { -fx-background-color: -npj-border; }
+.pane-button { -fx-background-color: transparent; -fx-background-radius: 6; -fx-text-fill: -npj-ui-fg-dim; -fx-padding: 3 8 3 8; -fx-font-size: 14px; -fx-cursor: hand; }
+.pane-button:hover { -fx-background-color: -npj-hover; -fx-text-fill: -npj-ui-fg-strong; }
+.pane-placeholder { -fx-text-fill: -npj-ui-fg-dim; -fx-font-size: 14px; }
+/* dragging a tab: outline of the group it would go to, and the line between tabs where it would be put */
+.tab-drop-frame { -fx-background-color: transparent; -fx-border-color: -npj-accent; -fx-border-width: 2; }
+.tab-drop-marker { -fx-background-color: -npj-accent; }
+
+/* ---- Find in Files and Settings ---- */
+.search-pane { -fx-background-color: -npj-bg; }
+.search-label { -fx-text-fill: -npj-ui-fg-dim; -fx-font-size: 12px; }
+.search-toggle { -fx-background-color: -npj-hover; -fx-background-radius: 6; -fx-text-fill: -npj-ui-fg-dim; -fx-padding: 4 9 4 9; -fx-font-size: 12px; -fx-font-weight: bold; -fx-cursor: hand; }
+.search-toggle:hover { -fx-background-color: -npj-selection; -fx-text-fill: -npj-ui-fg-strong; }
+.search-toggle:selected { -fx-background-color: -npj-accent; -fx-text-fill: white; }
+.search-number { -fx-fill: -npj-gutter-fg; }
+.search-text { -fx-fill: -npj-ui-fg; }
+.search-hit { -fx-fill: -npj-warn; -fx-font-weight: bold; }
+
+/* ---- right-click menus are smaller than the menu bar menus ---- */
+.context-menu.compact-menu { -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 3 3 3 3; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 10, 0, 0, 2); }
+.context-menu.compact-menu .menu-item { -fx-padding: 3 10 3 10; -fx-background-radius: 5; }
+.context-menu.compact-menu .menu-item .label { -fx-font-size: 12px; }
+.context-menu.compact-menu .separator { -fx-padding: 1 0 1 0; }

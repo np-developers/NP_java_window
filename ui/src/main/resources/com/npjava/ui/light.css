@@ -1,0 +1,19 @@
+/* VS Code Light+ */
+.root {
+    -fx-base: #dddddd; -fx-background: #ffffff; -fx-control-inner-background: #ffffff;
+    -fx-text-base-color: #333333; -fx-accent: #007acc;
+
+    -npj-bg: #ffffff; -npj-fg: #000000; -npj-caret: #000000;
+    -npj-sidebar: #f3f3f3; -npj-titlebar: #dddddd; -npj-toolbar: #f3f3f3; -npj-menu-bg: #f3f3f3;
+    -npj-border: #e5e5e5; -npj-tab-strip: #f3f3f3; -npj-tab-inactive: #ececec;
+    -npj-ui-fg: #333333; -npj-ui-fg-dim: #6e6e6e; -npj-ui-fg-strong: #000000;
+    -npj-hover: #e8e8e8; -npj-selection: #add6ff; -npj-accent: #007acc;
+    -npj-status-bg: #007acc; -npj-status-fg: #ffffff; -npj-input-bg: #ffffff;
+    -npj-scroll: #c1c1c1; -npj-scroll-hover: #a8a8a8;
+    -npj-folder: #2186CA;
+    -npj-gutter-fg: #237893;
+    -npj-kw: #0000ff; -npj-control: #af00db; -npj-str: #a31515; -npj-com: #008000; -npj-num: #098658;
+    -npj-ann: #267f99; -npj-type: #267f99; -npj-method: #795e26; -npj-variable: #001080; -npj-constant: #0070c1;
+    -npj-close-bg: rgba(0,0,0,0.08);
+    -npj-err: #e51400; -npj-warn: #bf8803; -npj-info: #1a85ff; -npj-in: #388a34;
+}

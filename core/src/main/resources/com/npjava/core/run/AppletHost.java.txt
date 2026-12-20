@@ -1,0 +1,287 @@
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.EventQueue;
+import java.awt.Frame;
+import java.awt.Label;
+import java.awt.Toolkit;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.CodeSource;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * NPJAVA applet viewer: the old appletviewer tool no longer exists, so this small program takes its place. It is run
+ * by NPJAVA (as a source-file program) when the class to run is an Applet or JApplet, which has no main method.
+ *
+ * Usage: AppletHost [applet class] [source file of the applet]
+ *
+ * It opens a window with the applet and calls init() and start() like appletviewer: stop() when the window is
+ * minimized, start() when it is restored, stop() and destroy() when it is closed. The size and the parameters come
+ * from an applet tag in the source (the usual comment: applet code="MyApplet" width=300 height=200 ... param name=...).
+ * Everything of java.applet is used through reflection, so this file compiles on every JDK.
+ */
+public class AppletHost {
+
+    private static final Pattern APPLET_TAG = Pattern.compile("(?is)<applet\\b([^>]*)>(.*?)(?:</applet\\s*>|\\z)");
+    private static final Pattern PARAM_TAG = Pattern.compile("(?is)<param\\b([^>]*)>");
+
+    private static Object applet;
+    private static boolean started;
+
+    public static void main(String[] args) throws Exception {
+        if (args.length < 1) {
+            System.err.println("usage: AppletHost <applet class> [source file]");
+            System.exit(2);
+            return;
+        }
+        String className = args[0];
+        Path source = args.length > 1 ? Path.of(args[1]) : null;
+
+        Class<?> stubType;
+        Class<?> contextType;
+        try {
+            stubType = Class.forName("java.applet.AppletStub");
+            contextType = Class.forName("java.applet.AppletContext");
+        } catch (ClassNotFoundException e) {
+            System.err.println("This JDK has no java.applet package (it was removed in newer JDKs). Use JDK 25 or older to run applets.");
+            System.exit(1);
+            return;
+        }
+
+        int width = 500;
+        int height = 400;
+        Map<String, String> params = new HashMap<>();
+        if (source != null) {
+            try {
+                String text = Files.readString(source, StandardCharsets.UTF_8);
+                Matcher tag = APPLET_TAG.matcher(text);
+                while (tag.find()) {
+                    String code = attribute(tag.group(1), "code");
+                    if (code != null && !sameClass(code, className)) {
+                        continue;
+                    }
+                    Integer w = number(attribute(tag.group(1), "width"));
+                    Integer h = number(attribute(tag.group(1), "height"));
+                    if (w != null) {
+                        width = w;
+                    }
+                    if (h != null) {
+                        height = h;
+                    }
+                    Matcher p = PARAM_TAG.matcher(tag.group(2));
+                    while (p.find()) {
+                        String name = attribute(p.group(1), "name");
+                        String value = attribute(p.group(1), "value");
+                        if (name != null) {
+                            params.put(name.toLowerCase(Locale.ROOT), value == null ? "" : value);
+                        }
+                    }
+                    break;
+                }
+            } catch (Exception ignored) {
+                // no tag: the default size is used
+            }
+        }
+
+        Class<?> type = Class.forName(className);
+        try {
+            applet = type.getDeclaredConstructor().newInstance();
+        } catch (InvocationTargetException e) {
+            e.getCause().printStackTrace();
+            System.exit(1);
+            return;
+        }
+        if (!(applet instanceof Component)) {
+            System.err.println(className + " is not an applet.");
+            System.exit(1);
+            return;
+        }
+        final Component component = (Component) applet;
+        component.setPreferredSize(new Dimension(width, height));
+
+        final Frame frame = new Frame(className + " \u2013 Applet Viewer");
+        final Label status = new Label(" ");
+        frame.setLayout(new BorderLayout());
+        frame.add(component, BorderLayout.CENTER);
+        frame.add(status, BorderLayout.SOUTH);
+
+        final URL codeBase = codeBase(type);
+        final URL documentBase = source != null ? source.toUri().toURL() : codeBase;
+
+        final Object context = Proxy.newProxyInstance(contextType.getClassLoader(), new Class<?>[] {contextType},
+                new InvocationHandler() {
+                    @Override
+                    public Object invoke(Object proxy, Method m, Object[] a) {
+                        String n = m.getName();
+                        if (n.equals("showStatus")) {
+                            final String text = String.valueOf(a[0]);
+                            EventQueue.invokeLater(() -> status.setText(" " + text));
+                            return null;
+                        }
+                        if (n.equals("getImage")) {
+                            return Toolkit.getDefaultToolkit().getImage((URL) a[0]);
+                        }
+                        if (n.equals("getApplets")) {
+                            return Collections.emptyEnumeration();
+                        }
+                        if (n.equals("getStreamKeys")) {
+                            return Collections.emptyIterator();
+                        }
+                        return objectMethod(proxy, n, a, "AppletContext");
+                    }
+                });
+
+        Object stub = Proxy.newProxyInstance(stubType.getClassLoader(), new Class<?>[] {stubType},
+                new InvocationHandler() {
+                    @Override
+                    public Object invoke(Object proxy, Method m, Object[] a) {
+                        String n = m.getName();
+                        if (n.equals("isActive")) {
+                            return Boolean.TRUE;
+                        }
+                        if (n.equals("getDocumentBase")) {
+                            return documentBase;
+                        }
+                        if (n.equals("getCodeBase")) {
+                            return codeBase;
+                        }
+                        if (n.equals("getParameter")) {
+                            return params.get(String.valueOf(a[0]).toLowerCase(Locale.ROOT));
+                        }
+                        if (n.equals("getAppletContext")) {
+                            return context;
+                        }
+                        if (n.equals("appletResize")) {
+                            final int w = (Integer) a[0];
+                            final int h = (Integer) a[1];
+                            EventQueue.invokeLater(() -> {
+                                component.setPreferredSize(new Dimension(w, h));
+                                frame.pack();
+                            });
+                            return null;
+                        }
+                        return objectMethod(proxy, n, a, "AppletStub");
+                    }
+                });
+        type.getMethod("setStub", stubType).invoke(applet, stub);
+
+        frame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                stop();
+                call("destroy");
+                frame.dispose();
+                System.exit(0);
+            }
+
+            @Override
+            public void windowIconified(WindowEvent e) {
+                stop();
+            }
+
+            @Override
+            public void windowDeiconified(WindowEvent e) {
+                start();
+            }
+        });
+
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+        call("init");
+        start();
+        component.validate();
+        component.repaint();
+    }
+
+    private static void start() {
+        if (!started) {
+            started = true;
+            call("start");
+        }
+    }
+
+    private static void stop() {
+        if (started) {
+            started = false;
+            call("stop");
+        }
+    }
+
+    private static void call(String method) {
+        try {
+            applet.getClass().getMethod(method).invoke(applet);
+        } catch (NoSuchMethodException ignored) {
+            // an applet does not have to override everything
+        } catch (InvocationTargetException e) {
+            e.getCause().printStackTrace();
+        } catch (ReflectiveOperationException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static Object objectMethod(Object proxy, String name, Object[] a, String text) {
+        if (name.equals("equals")) {
+            return proxy == a[0];
+        }
+        if (name.equals("hashCode")) {
+            return System.identityHashCode(proxy);
+        }
+        if (name.equals("toString")) {
+            return text;
+        }
+        return null;
+    }
+
+    private static URL codeBase(Class<?> type) {
+        try {
+            CodeSource cs = type.getProtectionDomain().getCodeSource();
+            if (cs != null && cs.getLocation() != null) {
+                return cs.getLocation();
+            }
+            return Path.of("").toAbsolutePath().toUri().toURL();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** code="Name", code="Name.class", code="pkg.Name" all name the applet class. */
+    private static boolean sameClass(String code, String className) {
+        String c = code.endsWith(".class") ? code.substring(0, code.length() - 6) : code;
+        String simple = className.substring(className.lastIndexOf('.') + 1);
+        return c.equals(className) || c.substring(c.lastIndexOf('.') + 1).equals(simple);
+    }
+
+    private static String attribute(String attributes, String name) {
+        Matcher m = Pattern.compile("(?is)\\b" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))").matcher(attributes);
+        if (!m.find()) {
+            return null;
+        }
+        return m.group(1) != null ? m.group(1) : m.group(2) != null ? m.group(2) : m.group(3);
+    }
+
+    private static Integer number(String s) {
+        if (s == null) {
+            return null;
+        }
+        try {
+            return Integer.valueOf(s.trim().replaceAll("[^0-9]", ""));
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+}

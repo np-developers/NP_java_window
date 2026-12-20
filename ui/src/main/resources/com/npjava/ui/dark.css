@@ -1,0 +1,19 @@
+/* Midnight Violet: purple-black surfaces, violet accent, Darcula syntax colours */
+.root {
+    -fx-base: #221f2c; -fx-background: #16141c; -fx-control-inner-background: #16141c;
+    -fx-text-base-color: #d4d0e0; -fx-accent: #8b5cf6;
+
+    -npj-bg: #16141c; -npj-fg: #d4d0e0; -npj-caret: #c4a8ff;
+    -npj-sidebar: #1c1a24; -npj-titlebar: #1c1a24; -npj-toolbar: #1c1a24; -npj-menu-bg: #221f2c;
+    -npj-border: #2c2838; -npj-tab-strip: #1c1a24; -npj-tab-inactive: #1c1a24;
+    -npj-ui-fg: #d4d0e0; -npj-ui-fg-dim: #8b86a0; -npj-ui-fg-strong: #ffffff;
+    -npj-hover: #2a2638; -npj-selection: #3b2f66; -npj-accent: #8b5cf6;
+    -npj-status-bg: #110f17; -npj-status-fg: #a39ebb; -npj-input-bg: #221f2c;
+    -npj-scroll: #3a3550; -npj-scroll-hover: #544c75;
+    -npj-folder: #AF89D8;
+    -npj-gutter-fg: #5d5873;
+    -npj-kw: #e0905a; -npj-control: #e0905a; -npj-str: #7fc783; -npj-com: #7c7893; -npj-num: #4fc6d4;
+    -npj-ann: #d6c25f; -npj-type: #d4d0e0; -npj-method: #6cb2ff; -npj-variable: #d98bd0; -npj-constant: #d98bd0;
+    -npj-close-bg: rgba(255,255,255,0.10);
+    -npj-err: #ff5f73; -npj-warn: #f2c55c; -npj-info: #7aa2ff; -npj-in: #5fd38d;
+}
