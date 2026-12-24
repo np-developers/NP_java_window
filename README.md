@@ -118,3 +118,4 @@ Classes of *other* packages of the open folder, and the many other JDK classes, 
 The `import ...` line itself does complete them (JDK and project classes/packages), so type `import mod` and pick.
 Besides classes: keywords, snippets (`sout`, `main`, `fori`, ...), members of JDK types and of your own classes after a dot,
 methods and fields of the class you are in, and words already used in the file.
+
